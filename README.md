@@ -17,6 +17,9 @@ This project helped me develop a better understanding of C++ classes, inheritanc
 This application runs locally and requires a C++ compiler.
 - C++ compiler (G++, GCC, or compatible compiler)
 - Terminal or command prompt
+
+Class UML Diagram:
+![Screenshot of Class UML Diagram](<assets/images/CS211 Final Class UML Diagram.png>)
 ## Mockup
 The following screenshot demonstrates application running in terminal.
 ![Screenshot of the page](<assets/images/mockupScreenshot.png>)
