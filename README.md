@@ -41,13 +41,17 @@ The menu allows users to:
 - Save inventory data.
 - Load previously saved inventory data.
 - Exit the application.
+
 Example:
 A user can add a weapon named Sword with a damage value of 25 and a quantity of 2.
 ![Screenshot 1: Add weapon "Sword" with damage "25" and quantity "2"](assets/images/Example1_Create.png)
+
 The inventory stores the item and displays its information when the user chooses to view the inventory.
 ![Screenshot 2: store and display "Sword"](assets/images/Example2_Display.png)
+
 When the user saves the inventory, the information is written to items.txt. The saved information can later be retrieved using load.
 ![Screenshot 3: Save and load "Sword"](assets/images/Example3_SaveAndLoad.png)
+
 ## Technologies
 - Language: C++
 - Concepts: Object-Oriented Programming, Inheritance, Polymorphism, Encapsulation, Virtual Functions, File Input/Output, and Exception Handling.
