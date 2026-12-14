@@ -108,24 +108,28 @@ void Inventory::displayInventory() const{
 }
 
 //saves inventory contents to a file
-void Inventory::saveToFile(const std::string& filename) const {
+void Inventory::saveToFile(const std::string& filename) const{
     std::ofstream file(filename);
-    if (!file.is_open()) {
+
+    if (!file.is_open()){
         throw InventoryException("Could not open file for saving.");
     }
-    //save item type, name, and value
-    for (const auto& item : items) {
 
+    // save item type, name, value, and quantity
+    for (const auto& item : items) {
         file << item->getType() << " "
             << item->getName() << " "
-            << item->getValue() << "\n";
+            << item->getValue() << " "
+            << item->getQuantity() << "\n";
     }
+
     file.close();
+
     std::cout << "Inventory saved successfully.\n";
 }
 
 //loads inventory contents from a file
-void Inventory::loadFromFile(const std::string& filename) {
+void Inventory::loadFromFile(const std::string& filename){
     std::ifstream file(filename);
 
     if (!file.is_open()) {
@@ -140,35 +144,31 @@ void Inventory::loadFromFile(const std::string& filename) {
     //clear current inventory before loading saved items
     items.clear();
 
-    while (file >> type >> name >> value >> quantity) {
+    while (file >> type >> name >> value >> quantity){
 
-        if (value < 0 || quantity <= 0 || quantity > 10) {
+        if (value < 0 || quantity <= 0 || quantity > 10){
             throw InventoryException("Invalid item data in file.");
         }
 
         //recreate derived class
-        if (type == "Weapon") {
+        if (type == "Weapon"){
             addItem(std::unique_ptr<Item>(new Weapon(name, value)), quantity);
 
-        }
-        else if (type == "Armor") {
+        }else if (type == "Armor"){
             addItem(std::unique_ptr<Item>(new Armor(name, value)), quantity);
 
-        }
-        else if (type == "Potion") {
+        }else if (type == "Potion"){
             addItem(std::unique_ptr<Item>(new Potion(name, value)), quantity);
 
-        }
-        else {
+        }else{
             throw InventoryException("Unknown item type in file.");
         }
     }
 
     // detect incorrectly formatted file data
-    if (!file.eof()) {
+    if (!file.eof()){
         throw InventoryException("Error reading inventory file.");
     }
-
     file.close();
     std::cout << "Inventory loaded successfully.\n";
 }
