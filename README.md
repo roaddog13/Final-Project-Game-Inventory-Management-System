@@ -19,7 +19,7 @@ This application runs locally and requires a C++ compiler.
 - Terminal or command prompt
 ## Mockup
 The following screenshot demonstrates application running in terminal.
-![Screenshot of the page](<path>)
+![Screenshot of the page](<assets/images/mockupScreenshot.png>)
 ## Features
 - Item Management: Add and remove weapons, armor, and potions.
 - Quantity Management: Track quantities of individual items and stack matching items.
