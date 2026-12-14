@@ -108,56 +108,67 @@ void Inventory::displayInventory() const{
 }
 
 //saves inventory contents to a file
-void Inventory::saveToFile(const std::string& filename) const{
+void Inventory::saveToFile(const std::string& filename) const {
     std::ofstream file(filename);
-    if (!file.is_open()){
+    if (!file.is_open()) {
         throw InventoryException("Could not open file for saving.");
     }
     //save item type, name, and value
-    for (const auto& item : items){
+    for (const auto& item : items) {
 
         file << item->getType() << " "
-             << item->getName() << " "
-             << item->getValue() << "\n";
+            << item->getName() << " "
+            << item->getValue() << "\n";
     }
     file.close();
     std::cout << "Inventory saved successfully.\n";
 }
 
 //loads inventory contents from a file
-void Inventory::loadFromFile(const std::string& filename){
+void Inventory::loadFromFile(const std::string& filename) {
     std::ifstream file(filename);
-    if (!file.is_open()){
+
+    if (!file.is_open()) {
         throw InventoryException("Could not open file for loading.");
     }
 
     std::string type;
     std::string name;
     int value;
+    int quantity;
 
     //clear current inventory before loading saved items
     items.clear();
-    while (file >> type >> name >> value){
-        if (value < 0){
-            throw InventoryException("Invalid item value in file.");
-        }
-        int slot = 0;
-        // Recreate derived class
-        if (type == "Weapon"){
-            addItem(std::unique_ptr<Item>(new Weapon(name, value)));
-        }else if (type == "Armor"){
-            addItem(std::unique_ptr<Item>(new Armor(name, value)));
-        }else if (type == "Potion"){
-            addItem(std::unique_ptr<Item>(new Potion(name, value)));
-        }else{
-            throw InventoryException("Unknown item type in file.");
+
+    while (file >> type >> name >> value >> quantity) {
+
+        if (value < 0 || quantity <= 0 || quantity > 10) {
+            throw InventoryException("Invalid item data in file.");
         }
 
-    //detect incorrectly formatted file data
-    if (!file.eof()){
+        //recreate derived class
+        if (type == "Weapon") {
+            addItem(std::unique_ptr<Item>(new Weapon(name, value)), quantity);
+
+        }
+        else if (type == "Armor") {
+            addItem(std::unique_ptr<Item>(new Armor(name, value)), quantity);
+
+        }
+        else if (type == "Potion") {
+            addItem(std::unique_ptr<Item>(new Potion(name, value)), quantity);
+
+        }
+        else {
+            throw InventoryException("Unknown item type in file.");
+        }
+    }
+
+    // detect incorrectly formatted file data
+    if (!file.eof()) {
         throw InventoryException("Error reading inventory file.");
     }
+
     file.close();
     std::cout << "Inventory loaded successfully.\n";
-    }
 }
