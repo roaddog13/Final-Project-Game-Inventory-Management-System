@@ -91,8 +91,6 @@ The application should be tested using the following scenarios:
 - Search for an item that exists.
 - Search for an item that does not exist.
 - Save the inventory and verify that items.txt is created.
--Load previously saved inventory data and verify that the items are restored.
-
--Enter invalid menu options and verify that the program handles them correctly.
-
--Exit the application successfully.
+- Load previously saved inventory data and verify that the items are restored.
+- Enter invalid menu options and verify that the program handles them correctly.
+- Exit the application successfully.
