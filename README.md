@@ -84,20 +84,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ## Tests
 The application should be tested using the following scenarios:
--Add a weapon, armor, and potion.
-
--Add multiple quantities of the same item and verify that they stack correctly.
-
--Attempt to exceed the maximum item quantity.
-
--Remove some or all of an item's quantity.
-
--Search for an item that exists.
-
--Search for an item that does not exist.
-
--Save the inventory and verify that items.txt is created.
-
+- Add a weapon, armor, and potion.
+- Add multiple quantities of the same item and verify that they stack correctly.
+- Attempt to exceed the maximum item quantity.
+- Remove some or all of an item's quantity.
+- Search for an item that exists.
+- Search for an item that does not exist.
+- Save the inventory and verify that items.txt is created.
 -Load previously saved inventory data and verify that the items are restored.
 
 -Enter invalid menu options and verify that the program handles them correctly.
