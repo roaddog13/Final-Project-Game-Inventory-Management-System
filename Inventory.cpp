@@ -4,7 +4,6 @@ CS211 Final Interactive Project Submission
 Game Inventory Management System
 Inventory.cpp
 *******************************************************************************/
-
 #include <iostream>
 #include <string>
 #include <algorithm>
