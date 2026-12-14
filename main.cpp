@@ -11,14 +11,12 @@ main.cpp
 #include <limits>
 #include "Inventory.h"
 using namespace std;
-
 int main(){
     //create inventory object
     Inventory inventory;
-
+    
     int choice;
     bool running = true;
-
     //menu repeats until user chooses Exit
     while (running){
         cout << "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n";
